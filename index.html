@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dopamine Drop</title>
+<meta name="claude:search" content="Dopamine Drop is a bubbly streaming site for short vertical drama series. Visitors pick a series, press play and watch ten two-minute episodes back to back in a full-screen player that moves on by itself. Bright pink, yellow and aqua with floating bubbles; like a candy-coloured Netflix for reels.">
+<meta name="description" content="Tiny dramas. Massive twists. Ten two-minute episodes per series.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ff4f9a">
+<meta property="og:title" content="Dopamine Drop">
+<meta property="og:description" content="Tiny dramas. Massive twists.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://dopamine-drop.com/p/share.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 3C44 20 54 29 54 41a22 22 0 0 1-44 0C10 29 20 20 32 3Z' fill='%23ff4f9a'/%3E%3Cpath d='M26 31l16 9-16 9z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:'Titan One';src:url(f/titan.woff2);font-display:swap}
+@font-face{font-family:Fredoka;font-weight:500;src:url(f/fredoka-500.woff2);font-display:swap}
+@font-face{font-family:Fredoka;font-weight:600;src:url(f/fredoka-600.woff2);font-display:swap}
+@font-face{font-family:Fredoka;font-weight:700;src:url(f/fredoka-700.woff2);font-display:swap}
+:root{--pink:#ff4f9a;--hot:#e3207a;--sun:#ffd43b;--aqua:#4fe0e0;--ink:#3a0a2a;--cream:#fff6fb}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;color-scheme:light;background:var(--pink);color:var(--ink);font:500 17px/1.5 Fredoka,'Trebuchet MS',sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Titan One',Fredoka,sans-serif;font-weight:400;line-height:1.02;margin:0}
+button,a.btn{font:600 18px/1 Fredoka,sans-serif;color:inherit;border:0;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+img,video{display:block;max-width:100%}
+.wrap{width:min(1240px,100% - 32px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 28px;border-radius:99px;background:var(--sun);color:var(--ink);box-shadow:0 6px 0 #d79b00;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-3px) rotate(-1.5deg);box-shadow:0 9px 0 #d79b00}.btn:active{transform:translateY(5px);box-shadow:0 1px 0 #d79b00}
+.btn svg{width:20px;height:20px;fill:currentColor}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;padding:14px 0;background:var(--pink)}
+header .wrap{display:flex;align-items:center;gap:8px}
+.logo{display:flex;align-items:center;gap:8px;font:400 24px/1 'Titan One',Fredoka,sans-serif;color:#fff;text-decoration:none;margin-right:auto}
+.logo svg{width:32px;height:38px;flex:none;animation:drip 2.8s ease-in-out infinite;transform-origin:50% 0}
+@keyframes drip{0%,70%,100%{transform:none}80%{transform:scale(.88,1.14)}90%{transform:scale(1.1,.92)}}
+header a.n{color:#fff;text-decoration:none;font-weight:600;padding:12px 14px;border-radius:99px;white-space:nowrap}header a.n:hover{background:var(--hot)}
+header button{min-height:44px;padding:0 18px;border-radius:99px;background:#fff;color:var(--hot);font-size:16px;white-space:nowrap}
+header button:hover{background:var(--sun);color:var(--ink)}
+@media(max-width:760px){header a.n{display:none}.logo{font-size:20px}}
+</style>
+<header><div class="wrap">
+  <a class="logo" href="#top"><svg viewBox="0 0 64 76" aria-hidden="true"><path d="M32 2C46 23 60 34 60 48a28 28 0 0 1-56 0C4 34 18 23 32 2Z" fill="#ffd43b"/><path d="M60 48a28 28 0 0 1-50 17c30 6 44-10 41-32 6 6 9 10 9 15Z" fill="#ffb300"/><path d="M25 37l20 11-20 12z" fill="#e3207a"/><ellipse cx="18" cy="42" rx="4" ry="8" fill="#fff" transform="rotate(24 18 42)"/></svg>Dopamine Drop</a>
+  <span id="nav"></span>
+  <button id="lucky">Surprise me</button>
+</div></header>
+
+<style>
+.hero{position:relative;overflow:hidden;padding:clamp(16px,3vw,44px) 0 clamp(96px,11vw,150px)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,5vw,80px);align-items:center}
+.hero h1{color:#fff;font-size:clamp(52px,9.4vw,132px);text-shadow:0 .05em 0 var(--hot)}
+.hero p{color:#fff;font-size:clamp(19px,2vw,25px);font-weight:600;margin:18px 0 28px;max-width:30ch;line-height:1.3}
+.tag{display:inline-block;background:var(--aqua);border-radius:99px;padding:8px 18px;font-weight:700;transform:rotate(-3deg);margin-bottom:18px}
+.phone{position:relative;justify-self:center;width:min(100%,350px);aspect-ratio:9/16;padding:0;border-radius:44px;background:#fff;border:10px solid #fff;box-shadow:0 18px 0 var(--hot);transform:rotate(4deg);transition:transform .3s;overflow:hidden}
+.phone:hover{transform:rotate(0) scale(1.02)}
+.phone video{width:100%;height:100%;object-fit:cover;border-radius:34px}
+.play{position:absolute;inset:auto 0 7%;margin:auto;width:92px;height:92px;border-radius:50%;background:var(--sun);display:grid;place-items:center;box-shadow:0 6px 0 #d79b00;animation:boing 1.8s ease-in-out infinite}
+.play svg{width:40px;fill:var(--ink);margin-left:6px}
+@keyframes boing{50%{transform:scale(1.1)}}
+.b{position:absolute;border-radius:50%;background:#ff7db6;animation:rise linear infinite}
+.b::after{content:"";position:absolute;left:18%;top:16%;width:24%;height:15%;border-radius:50%;background:#fff;transform:rotate(-38deg)}
+@keyframes rise{from{transform:translateY(0)}50%{transform:translate(14px,-46vh)}to{transform:translateY(-105vh)}}
+.goo{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(60px,9vw,120px)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;text-align:center;gap:24px}.hero p{margin-inline:auto}.phone{width:min(66vw,280px);grid-row:2}.hero h1{font-size:clamp(50px,16vw,86px)}}
+</style>
+<section class="hero" id="top">
+  <div id="bubs" aria-hidden="true"></div>
+  <div class="wrap">
+    <div><span class="tag">Fresh drop!</span><h1 id="ht">Dead Money</h1><p id="hp">He got nine million. She got a key.</p>
+      <button class="btn" id="hplay"><svg viewBox="0 0 24 24"><path d="M5 2l17 10L5 22z"/></svg><span>Play episode 1</span></button></div>
+    <button class="phone" id="hphone" aria-label="Play the first episode"><video id="hv" muted loop playsinline autoplay preload="auto"></video><span class="play"><svg viewBox="0 0 24 24"><path d="M4 1l18 11L4 23z"/></svg></span></button>
+  </div>
+  <svg class="goo" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff6fb" d="M0 40C70 40 70 92 130 92s60-70 130-70 62 84 128 84 60-74 128-74 58 52 118 52 62-66 128-66 62 88 124 88 60-78 122-78 62 58 118 58 60-42 74-42v96H0Z"/></svg>
+</section>
+
+<style>
+main{background:var(--cream);padding:8px 0 70px}
+.cont{margin-bottom:34px}.cont button{display:flex;align-items:center;gap:16px;width:min(100%,460px);padding:12px;border-radius:28px;background:var(--aqua);text-align:left;box-shadow:0 6px 0 #1fb0b4}
+.cont img{width:58px;height:78px;object-fit:cover;border-radius:16px}.cont b{display:block;font-size:19px;line-height:1.25}.cont i{display:block;height:8px;border-radius:9px;background:#fff;margin-top:9px;overflow:hidden}.cont i i{margin:0;background:var(--hot)}.cont span{flex:1}
+.series{padding-top:26px;margin-bottom:26px}
+.sh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-bottom:4px}
+.sh h2{font-size:clamp(34px,5vw,56px);color:var(--hot)}
+.sh p{margin:0;font-size:19px;flex:1 1 220px}
+.arr{display:flex;gap:8px}.arr button{width:48px;height:48px;border-radius:50%;background:var(--pink);color:#fff;font-size:24px;box-shadow:0 4px 0 var(--hot)}.arr button:hover{background:var(--hot)}
+.row{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;padding:22px max(16px,(100vw - 1240px)/2) 30px;scroll-padding-inline:max(16px,(100vw - 1240px)/2);scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.ep{position:relative;flex:0 0 clamp(164px,18vw,224px);aspect-ratio:9/15;border-radius:32px;padding:0;overflow:hidden;scroll-snap-align:start;background:#ffc1dc;text-align:left;transition:transform .22s cubic-bezier(.3,1.9,.5,1)}
+.ep:hover,.ep:focus-visible{transform:translateY(-10px) rotate(-1.6deg) scale(1.03)}.ep:nth-child(even):hover{transform:translateY(-10px) rotate(1.6deg) scale(1.03)}
+.ep img{width:100%;height:100%;object-fit:cover}
+.ep .cap{position:absolute;inset:auto 0 0;padding:14px 16px 16px;background:var(--c);color:var(--ink);border-radius:26px 26px 0 0;font-size:19px;line-height:1.1}
+.ep .num{position:absolute;left:12px;top:12px;min-width:48px;height:48px;padding:0 10px;border-radius:99px;background:#fff;color:var(--hot);display:grid;place-items:center;font:400 24px/1 'Titan One',sans-serif}
+.ep .done{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:50%;background:var(--aqua);display:grid;place-items:center}.ep .done svg{width:20px;fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<main>
+  <div class="wrap cont" id="cont" hidden></div>
+  <div id="rows"></div>
+</main>
+
+<style>
+.next{background:var(--sun);padding:clamp(44px,7vw,90px) 0;text-align:center}
+.next h2{font-size:clamp(38px,7vw,84px)}
+.next p{font-size:20px;margin:12px 0 26px}
+.next .btn{background:var(--pink);color:#fff;box-shadow:0 6px 0 var(--hot)}
+footer{background:var(--ink);color:#ffd9ea;padding:26px 0;font-size:16px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+</style>
+<section class="next"><div class="wrap"><h2>New series dropping soon!</h2><p>Ten tiny episodes. One giant gasp.</p><button class="btn" id="again">Drop me into something</button></div></section>
+<footer><div class="wrap"><span>Dopamine Drop</span><span>Original fiction, made with AI. All characters are invented.</span></div></footer>
+
+<style>
+dialog{width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0;background:var(--ink);color:#fff;overflow:hidden}
+dialog::backdrop{background:var(--ink)}
+.stage{position:absolute;inset:0;display:grid;place-items:center}
+.stage video{height:100%;width:100%;max-width:calc(100dvh*9/16);object-fit:contain;background:#000}
+.ui{position:absolute;z-index:2;border-radius:99px;min-width:52px;min-height:52px;background:#fff;color:var(--ink);display:grid;place-items:center}
+.ui:hover{background:var(--sun)}.ui svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+#x{right:16px;top:16px}#prev{left:16px;top:50%}#nx{right:16px;top:50%}#snd{left:16px;top:16px;padding:0 18px;display:none;background:var(--sun)}
+.info{position:absolute;z-index:1;left:32px;bottom:32px;width:min(300px,calc((100vw - 100dvh*9/16)/2 - 60px))}
+.info h3{font-size:34px;color:var(--sun)}.info p{margin:8px 0 14px;font-size:19px}
+.dots{display:flex;flex-wrap:wrap;gap:7px}.dots button{width:44px;height:44px;border-radius:50%;background:#6b2350;color:#fff}.dots button:hover{background:var(--hot)}.dots button[aria-current=true]{background:var(--pink)}
+.bar{position:absolute;left:0;right:0;top:0;height:6px;z-index:3;background:#6b2350}.bar i{display:block;height:100%;width:0;background:var(--pink)}
+.up{position:absolute;inset:0;z-index:4;background:var(--pink);display:none;place-content:center;justify-items:center;gap:20px;text-align:center;padding:24px}
+.up.on{display:grid}.up img{width:150px;border-radius:26px;border:6px solid #fff;transform:rotate(-4deg)}.up h3{font-size:clamp(32px,6vw,58px)}.up .row2{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}.up .alt{background:#fff;box-shadow:0 6px 0 var(--hot)}
+@media(max-width:1000px){.info{display:none}}
+@media(max-width:620px){#prev,#nx{top:auto;bottom:96px}}
+</style>
+<dialog id="pl" aria-label="Episode player">
+  <div class="bar"><i id="pb"></i></div>
+  <div class="stage"><video id="v" playsinline controls controlslist="nodownload" preload="metadata"></video></div>
+  <button class="ui" id="snd">Tap for sound</button>
+  <button class="ui" id="x" aria-label="Close player"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <button class="ui" id="prev" aria-label="Previous episode"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
+  <button class="ui" id="nx" aria-label="Next episode"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
+  <div class="info"><h3 id="it"></h3><p id="ie"></p><div class="dots" id="dots"></div></div>
+  <div class="up" id="up"><img id="ui" alt=""><h3 id="uh"></h3><div class="row2"><button class="btn" id="ug"></button><button class="btn alt" id="uc">Back to the drops</button></div></div>
+</dialog>
+
+<script src="series.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),pad=n=>String(n).padStart(2,'0');
+const S=SERIES,vid=(s,n)=>`v/${s.id}-${pad(n)}.mp4`,pic=(s,n)=>`p/${s.id}-${pad(n)}.jpg`,C=['#ffd43b','#4fe0e0','#ff9ac6'];
+let mem={};try{mem=JSON.parse(localStorage.getItem('dd1')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('dd1',JSON.stringify(mem))}catch(e){}};
+const key=(s,n)=>s.id+'-'+n;mem.done=mem.done||{};
+// hero
+const H=S[0];$('ht').textContent=H.title;$('hp').textContent=H.line;$('hv').src=`v/${H.id}-trailer.mp4`;$('hv').poster=pic(H,1);
+$('nav').innerHTML=S.slice(0,4).map(s=>`<a class="n" href="#${s.id}">${esc(s.title)}</a>`).join('');
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)$('bubs').innerHTML=Array.from({length:14},(_,i)=>{const z=22+(i*37)%90;return`<span class="b" style="width:${z}px;height:${z}px;left:${(i*61)%100}%;bottom:-${z+10}px;animation-duration:${11+(i*7)%13}s;animation-delay:-${(i*5)%17}s"></span>`}).join('');
+else $('hv').removeAttribute('autoplay');
+// rows
+function rows(){$('rows').innerHTML=S.map((s,k)=>`<section class="series" id="${s.id}"><div class="wrap sh"><h2>${esc(s.title)}</h2><p>${esc(s.line)}</p><div class="arr"><button data-r="${s.id}" data-d="-1" aria-label="Scroll ${esc(s.title)} back">‹</button><button data-r="${s.id}" data-d="1" aria-label="Scroll ${esc(s.title)} forward">›</button></div></div><div class="row" id="row-${s.id}">${s.eps.map((e,i)=>`<button class="ep" style="--c:${C[(i+k)%3]}" data-s="${k}" data-e="${i+1}" aria-label="Play ${esc(s.title)}, episode ${i+1}: ${esc(e)}"><img src="${pic(s,i+1)}" alt="" loading="${i<6?'eager':'lazy'}"><span class="num">${i+1}</span>${mem.done[key(s,i+1)]?'<span class="done"><svg viewBox="0 0 24 24"><path d="M4 13l5 5L20 6"/></svg></span>':''}<span class="cap">${esc(e)}</span></button>`).join('')}</div></section>`).join('');cont()}
+function cont(){const l=mem.last,s=l&&S.find(s=>s.id===l.id),b=$('cont');if(!s||!s.eps[l.n-1]){b.hidden=true;return}b.hidden=false;b.innerHTML=`<button data-s="${S.indexOf(s)}" data-e="${l.n}"><img src="${pic(s,l.n)}" alt=""><span><b>Keep watching</b>${esc(s.title)}, episode ${l.n}<i><i style="width:${Math.round((l.p||0)*100)}%"></i></i></span></button>`}
+rows();
+document.addEventListener('click',e=>{const a=e.target.closest('[data-r]');if(a){const r=$('row-'+a.dataset.r);r.scrollBy({left:a.dataset.d*r.clientWidth*.75,behavior:'smooth'});return}const p=e.target.closest('[data-e]');if(p&&!p.closest('dialog'))open(+p.dataset.s,+p.dataset.e)});
+// player
+const v=$('v'),D=$('pl');let cs=0,ce=1;
+const has=(s,n)=>S[s]&&n>=1&&n<=S[s].eps.length;
+function go(s,n){cs=s;ce=n;const q=S[s];$('up').classList.remove('on');v.poster=pic(q,n);v.src=vid(q,n);const l=mem.last;const at=l&&l.id===q.id&&l.n===n&&l.p<.95?l.t:0;if(at)v.addEventListener('loadedmetadata',()=>{v.currentTime=at},{once:true});
+ $('it').textContent=q.title;$('ie').textContent=`Episode ${n}: ${q.eps[n-1]}`;$('dots').innerHTML=q.eps.map((_,i)=>`<button data-g="${i+1}" aria-current="${i+1===n}" aria-label="Episode ${i+1}">${i+1}</button>`).join('');$('prev').style.visibility=has(s,n-1)?'':'hidden';
+ $('snd').style.display='none';v.muted=false;const pr=v.play();if(pr)pr.catch(()=>{v.muted=true;$('snd').style.display='grid';v.play().catch(()=>{})})}
+function open(s,n){$('hv').pause();if(!D.open)D.showModal();go(s,n)}
+function shut(){v.pause();v.removeAttribute('src');v.load();if(D.open)D.close()}
+D.addEventListener('close',()=>{v.pause();rows();$('hv').play().catch(()=>{})});
+function next(){if(has(cs,ce+1))return go(cs,ce+1);const o=S.length>1?(cs+1)%S.length:0,q=S[o];v.pause();$('ui').src=pic(q,1);$('uh').textContent='Whoa. Again?';$('ug').textContent=`Play ${q.title}`;$('ug').onclick=()=>go(o,1);$('up').classList.add('on')}
+$('dots').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)go(cs,+b.dataset.g)});
+$('x').onclick=shut;$('uc').onclick=shut;$('nx').onclick=next;$('prev').onclick=()=>has(cs,ce-1)&&go(cs,ce-1);$('snd').onclick=()=>{v.muted=false;$('snd').style.display='none'};
+let lt=0;v.addEventListener('timeupdate',()=>{const p=v.duration?v.currentTime/v.duration:0;$('pb').style.width=p*100+'%';if(Math.abs(v.currentTime-lt)>2&&v.currentTime>1){lt=v.currentTime;mem.last={id:S[cs].id,n:ce,t:lt,p};if(p>.9)mem.done[key(S[cs],ce)]=1;save()}});
+v.addEventListener('ended',()=>{mem.done[key(S[cs],ce)]=1;mem.last=has(cs,ce+1)?{id:S[cs].id,n:ce+1,t:0,p:0}:null;save();next()});
+D.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();next()}if(e.key==='ArrowLeft'&&has(cs,ce-1)){e.preventDefault();go(cs,ce-1)}});
+let ty=null;D.addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});D.addEventListener('touchend',e=>{if(ty===null)return;const d=ty-e.changedTouches[0].clientY;ty=null;if(d>110)next();else if(d<-110&&has(cs,ce-1))go(cs,ce-1)},{passive:true});
+const lucky=()=>open(Math.floor(Math.random()*S.length),1);
+$('hplay').onclick=$('hphone').onclick=()=>open(0,1);$('lucky').onclick=lucky;$('again').onclick=lucky;
+}
+</script>
+</body>
+</html>
